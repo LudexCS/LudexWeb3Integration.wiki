@@ -14,9 +14,6 @@ async function getPriceUsd(itemID: bigint): Promise<bigint>
 ### returns
 - bigint: 아이템의 USD 값, 하위 18자리는 소수 부분
 
-# MetaTXAccess (IPriceTableMetaTXAccess)
-- ReadonlyAccess의 기능을 상속
-- [[IMetaTXFacade]]에서 생성 가능
 
 ## getPriceInfoList 
 특정 아이템의 토큰 별 주소를 얻는 함수
@@ -26,6 +23,10 @@ async function getPriceUsd(itemID: bigint): Promise<bigint>
 
 ### returns
 - [[PriceInfo]][]: 토큰의 주소와 해당 토큰의 가격이 담긴 데이터의 배열
+
+# MetaTXAccess (IPriceTableMetaTXAccess)
+- ReadonlyAccess의 기능을 상속
+- [[IMetaTXFacade]]에서 생성 가능
 
 # AdminAccess (IPriceTableAdminAccess)
 - ReadonlyAccess의 기능을 상속
