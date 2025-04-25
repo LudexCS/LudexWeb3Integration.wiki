@@ -5,7 +5,7 @@ Ludex 라이브러리는 Ludex 플랫폼과 상호작용을 캡슐화한 타입�
 
 ## Configurations
 - [[ChainConfig|Configs]]: 연결할 블록체인 네트워크를 설정하는 Configuration을 책임지는 타입
-- [[LudexConfig]]: Ludex 플랫폼에서 작동하는 스마트 컨트랙트들의 주소를 담은 타입
+- [[LudexConfig|Configs]]: Ludex 플랫폼에서 작동하는 스마트 컨트랙트들의 주소를 담은 타입
 
 ## Address
 - [[Address]]는 컨트랙트의 주소 문자열 값을 담는 래퍼 타입이다
