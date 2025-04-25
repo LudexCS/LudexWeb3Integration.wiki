@@ -3,7 +3,7 @@
 
 # MetaTXAccess (IStoreMetaTXAccess)
 
-## purchaseItem
+## purchaseItemRequest
 ```ts
 async function purchaseItem(itemID: bigint): Promise<RelayRequest<bigint>>
 ```
