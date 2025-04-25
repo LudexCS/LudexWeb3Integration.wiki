@@ -1,6 +1,106 @@
 해당 페이지는 Ludex의 Web3Integration Library의 사용법을 문서화한 위키의 메인 페이지이다.
 Ludex 라이브러리는 Ludex 플랫폼과 상호작용을 캡슐화한 타입들과 그 생성 패턴을 제공한다.
 
+# Quick Example Snippet
+## 메타마스크/브레이브 지갑 연결
+```ts
+import * as ludex from "ludex";
+
+let chainConfig: ludex.configs.ChainConfig = {
+   // .. your configuration
+};
+
+async function connectBrowserWallet()
+{
+   return await ludex.BrowserWalletConnection(chainConfig);
+}
+```
+
+## PriceTable 컨트랙트에서 아이템 가격 정보 확인
+- [[IReadonlyFacade]] 참조
+```ts
+import * as ludex from "ludex";
+import { ethers } from "ethers";
+
+let chainConfig: ludex.configs.ChainConfig = {
+   // .. your configuration
+};
+
+let ludexConfig: ludex.configs.LudexConfig = {
+   // .. your configuration
+};
+
+let jsonRpcUrl = "Public Json RPC Url";
+
+async function showItemPrice (itemID: bigint)
+{
+    let provider = new ethers.JsonRpcProvider(jsonRpcUrl);
+    let facade = ludex.facade.createWeb2UserFacade(chainConfig, ludexConfig, provider);
+
+    let priceTable = facade.readonlyAccessPriceTable();
+
+    let itemPrice: ludex.structs.PriceInfo[] = await priceTable.getPriceInfoList(itemID);
+
+    for (let price of itemPrice)
+    {
+        console.log(`In token(${price.token}): ${price.tokenAmount}`);
+    }
+}
+```
+
+## Store 컨트랙트에서 아이템 구매
+- [[IMetaTXFacade]], [[RelayCommand]] 참조
+
+### Front-end
+```ts
+import * as ludex from "ludex";
+
+let chainConfig: ludex.configs.ChainConfig = {
+   // .. your configuration
+};
+
+let ludexConfig: ludex.configs.LudexConfig = {
+   // .. your configuration
+};
+
+let forwarderAddress: ludex.Address = ludex.Address.create("Contract Address of forwarder");
+let tokenAddress: ludex.Address = ludex.Address.create("Contract Address of payment token");
+
+async function sendPurchaseItemRequest (itemID: bigint, connection: ludex.BrowserWalletConnection)
+{
+   let signer = await connection.getSigner();
+   let facade = ludex.facade.createWeb3UserFacade(chainConfig, ludexConfig, signer, forwarderAddress);
+
+   let store = facade.metaTXAccessStore();
+
+   let purchaseRequest: ludex.RelayRequest<bigint> = 
+      store.purchaseItemRequest(itemID, tokenAddress, BigInt(3600)/*an hour*/);
+
+   // send purchase request to back-end
+}
+```
+
+### Back-end
+```ts
+import * as ludex from "ludex";
+import { ethers } from "ethers";
+
+let forwarderAddress: ludex.Address = ludex.Address.create("Contract Address of forwarder");
+
+let provider = new ethers.JsonRpcProvider("Private Json Rpc Url");
+let wallet = new ethers.Wallet("Private Key", provider);
+let relay = new ludex.RelayCommand(forwarderAddress, wallet);
+
+async function acceptRelayRequest<T>()
+{
+   let request: ludex.RelayRequest<T> = await (/* request getter code via API */);
+
+   let result: T = await relay.execute(request);
+
+   // send response with result to front-end
+}
+```
+
 # Type Information
 
 ## Configurations
@@ -8,11 +108,13 @@ Ludex 라이브러리는 Ludex 플랫폼과 상호작용을 캡슐화한 타입�
 - [[LudexConfig|Configs]]: Ludex 플랫폼에서 작동하는 스마트 컨트랙트들의 주소를 담은 타입
 
 ## Address
-- [[Address]]는 컨트랙트의 주소 문자열 값을 담는 래퍼 타입이다
+- Address는 컨트랙트의 주소 문자열 값을 담는 래퍼 타입이다
 - Address의 인스턴스 안에 래핑된 주소 문자열 값은 이더리움 주소 포맷임이 보장된다
+- 정적 팩토리 메서드 `Address.create(stringValue: string)`을 사용하여 생성한다
 
 ## Connection
-- [[Connection]]은 웹3 지갑(메타마스크/브레이브) 연결을 캡슐화한 타입이다
+- Connection은 웹3 지갑(메타마스크/브레이브) 연결을 캡슐화한 타입이다
+- 비동기 정적 팩토리 메서드 `BrowserWalletConnection.create(chaingConfig: ChainConfig)`를 사용한다
 
 ## Accesses
 - Access는 블록체인 상의 특정 컨트랙트에 접근하여 컨트랙트의 함수를 호출하는 인터페이스들을 제공한다
@@ -36,9 +138,9 @@ Ludex 라이브러리는 Ludex 플랫폼과 상호작용을 캡슐화한 타입�
 - 예) IAdminFacade의 adminAccessPriceTable() 함수를 통해, IPriceTableAdminAccess 인스턴스를 생성할 수 있다.
 
 ## Relay
-- Relay.Request와 Relay.Command는 릴레이어 서버에 대한 프론트엔드의 요청과 그 처리를 캡슐화한 타입들이다
-- [[Relay.Request]]: 프론트엔드에서 릴레이어에게 보낼 요청을 캡슐화한다
-- [[Relay.Command]]: 백엔드에서 받은 요청을 처리하는 알고리즘을 캡슐화한다
+- RelayRequest와 RelayCommand는 릴레이어 서버에 대한 프론트엔드의 요청과 그 처리를 캡슐화한 타입들이다
+- [[RelayRequest]]: 프론트엔드에서 릴레이어에게 보낼 요청을 캡슐화한다
+- [[RelayCommand]]: 백엔드에서 받은 요청을 처리하는 알고리즘을 캡슐화한다
  
 # Contracts
 - [[Store]]
@@ -46,4 +148,6 @@ Ludex 라이브러리는 Ludex 플랫폼과 상호작용을 캡슐화한 타입�
 - [[Ledger]]
 - [[SellerRegistry]]
 - [[ItemRegistry]]
+
+
 
