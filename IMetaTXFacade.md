@@ -15,8 +15,8 @@ IMetaTXFacade의 팩토리 함수
 - forwarderAddress([[Address|Home#Address]]): 메타트랜잭션의 Forwarding을 수행할 컨트랙트의 주소
 
 # Methods
-- metaTXAccessStore(): [[IStoreMetaTXAccess|Store#MetaTXAccess (IStoreMetaTXAccess)]]를 생성
-- metaTXAccessPriceTable(): [[IPriceTableMetaTXAccess|PriceTable#MetaTXAccess (IPriceTableMetaTXAccess)]]를 생성
-- metaTXAccessLedger(): [[ILedgerMetaTXAccess|Ledger#MetaTXAccess (ILedgerMetaTXAccess)]]를 생성
-- metaTXAccessSellerRegistry(): [[ISellerRegistryMetaTXAccess|SellerRegistry#MetaTXAccess (ISellerRegistryMetaTXAccess)]]를 생성
-- metaTXAccessItemRegistry(): [[IItemRegistryMetaTXAccess|ItemRegistry#MetaTXAccess (IItemRegistryMetaTXAccess)]]를 생성
+- metaTXAccessStore(): [[IStoreMetaTXAccess|Store#MetaTXAccess-IStoreMetaTXAccess]]를 생성
+- metaTXAccessPriceTable(): [[IPriceTableMetaTXAccess|PriceTable#MetaTXAccess-IPriceTableMetaTXAccess]]를 생성
+- metaTXAccessLedger(): [[ILedgerMetaTXAccess|Ledger#MetaTXAccess-ILedgerMetaTXAccess]]를 생성
+- metaTXAccessSellerRegistry(): [[ISellerRegistryMetaTXAccess|SellerRegistry#MetaTXAccess-ISellerRegistryMetaTXAccess]]를 생성
+- metaTXAccessItemRegistry(): [[IItemRegistryMetaTXAccess|ItemRegistry#MetaTXAccess-IItemRegistryMetaTXAccess]]를 생성
