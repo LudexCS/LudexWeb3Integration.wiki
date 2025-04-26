@@ -123,6 +123,8 @@ async function acceptRelayRequest<T>()
     - MetaTX: 메타트랜잭션을 통한 거래를 수행할 수 있는, 일반 Web3 이용자를 위한 접근 인터페이스
     - Admin: 관리자 계정 기능을 수행할 수 있으며, 직접 가스를 지불하는 접근 인터페이스
     - Service: 서버 상에서 사용자의 요청을 처리하는 것을 캡슐화한, 직접 가스를 지불하는 접근 인터페이스
+- 모든 Access는 Readonly의 기능을 상속한다
+- Service는 Admin의 기능을 상속한다
 - 각 접근 패턴 별로, Ludex 플랫폼에서 제공하는 컨트랙트들에 대한 Access가 존재한다
 - 예) ILedgerMetaTXAccess는 Ledger 컨트랙트와 상호작용하며 실제 토큰 결제를 수행할 수 있는 접근 인터페이스를 의미한다
 - 각각의 컨트랙트에 대한 Access 타입들은 하단의 Contracts 항목 혹은 각 Facade의 페이지를 참조
