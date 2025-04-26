@@ -8,8 +8,8 @@ function createWeb2Facade (chainConfig: ChainConfig, ludexConfig: LudexConfig, p
 IReadonlyFacade의 팩토리 함수
 
 ### params
-- chainConfig([[ChainConfig]]): 네트워크 Config 값
-- ludexConfig([[LudexConfig]]): Ludex 컨트랙트 주소 정보
+- chainConfig([[ChainConfig|Configs]]): 네트워크 Config 값
+- ludexConfig([[LudexConfig|Configs]]): Ludex 컨트랙트 주소 정보
 - provider?([[ethers.JsonRpcProvider|https://docs.ethers.org/v6/api/providers/jsonrpc/#JsonRpcProvider]]): RPC 서비스의 인터페이스 객체, null일 경우 chainConfig의 값의 rpcUrls[0]을 통해 자동 생성
 
 # Methods
