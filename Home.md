@@ -30,12 +30,9 @@ let ludexConfig: ludex.configs.LudexConfig = {
    // .. your configuration
 };
 
-let jsonRpcUrl = "Public Json RPC Url";
-
 async function showItemPrice (itemID: bigint)
 {
-    let provider = new ethers.JsonRpcProvider(jsonRpcUrl);
-    let facade = ludex.facade.createWeb2UserFacade(chainConfig, ludexConfig, provider);
+    let facade = ludex.facade.createWeb2UserFacade(chainConfig, ludexConfig);
 
     let priceTable = facade.readonlyAccessPriceTable();
 
