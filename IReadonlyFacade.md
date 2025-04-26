@@ -13,7 +13,7 @@ IReadonlyFacade의 팩토리 함수
 - provider?([[ethers.JsonRpcProvider|https://docs.ethers.org/v6/api/providers/jsonrpc/#JsonRpcProvider]]): RPC 서비스의 인터페이스 객체, null일 경우 chainConfig의 값의 rpcUrls[0]을 통해 자동 생성
 
 # Methods
-- readonlyAccessPriceTable(): [[IPriceTableReadonlyAccess|PriceTable#ReadonlyAccess (IPriceTableReadonlyAccess)]]를 생성
-- readonlyAccessLedger(): [[ILedgerReadonlyAccess|Ledger#ReadonlyAccess (ILedgerReadonlyAccess)]]를 생성
-- readonlyAccessSellerRegistry(): [[ISellerRegistryReadonlyAccess|SellerRegistry#ReadonlyAccess (ISellerRegistryReadonlyAccess)]]를 생성
-- readonlyAccessItemRegistry(): [[IItemRegistryReadonlyAccess|ItemRegistry#ReadonlyAccess (IItemRegistryReadonlyAccess)]]를 생성
+- readonlyAccessPriceTable(): [[IPriceTableReadonlyAccess|PriceTable#ReadonlyAccess-IPriceTableReadonlyAccess]]를 생성
+- readonlyAccessLedger(): [[ILedgerReadonlyAccess|Ledger#ReadonlyAccess-ILedgerReadonlyAccess]]를 생성
+- readonlyAccessSellerRegistry(): [[ISellerRegistryReadonlyAccess|SellerRegistry#ReadonlyAccess-ISellerRegistryReadonlyAccess]]를 생성
+- readonlyAccessItemRegistry(): [[IItemRegistryReadonlyAccess|ItemRegistry#ReadonlyAccess-IItemRegistryReadonlyAccess]]를 생성
