@@ -1,4 +1,4 @@
-# ReadonlyAccess
+# ReadonlyAccess (ILedgerReadonlyAccess)
 - [[IReadonlyFacade]], [[IMetaTXFacade]], [[IAdminFacade]], [[IServiceFacade]]에서 생성 가능
 
 ## getPurchaseID
