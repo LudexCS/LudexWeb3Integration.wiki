@@ -1,4 +1,4 @@
-# ReadonlyAccess
+# ReadonlyAccess (IItemRegistryReadonlyAccess)
 - [[IReadonlyFacade]], [[IMetaTXFacade]], [[IAdminFacade]], [[IServiceFacade]]에서 생성 가능
 
 ## sellerOf
@@ -38,11 +38,11 @@ async function descendentsOf (itemID: bigint, hierarchy: number): Promise<Array<
 ### returns
 - Array<bigint>: 확인된 아이템들의 ID(32bit 정수)의 배열
 
-# MetaTXAccess (ISellerRegistryMetaTXAccess)
+# MetaTXAccess (IItemRegistryMetaTXAccess)
 - ReadonlyAccess의 기능을 상속
 - [[IMetaTXFacade]]에서 생성 가능
 
-# AdminAccess (ISellerRegistryAdminAccess)
+# AdminAccess (IItemRegistryAdminAccess)
 - ReadonlyAccess의 기능을 상속
 - [[IAdminFacade]], [[IServiceFacade]]에서 생성 가능
 
