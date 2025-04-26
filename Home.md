@@ -46,7 +46,7 @@ async function showItemPrice (itemID: bigint)
 ```
 
 ## Store 컨트랙트에서 아이템 구매
-- [[IMetaTXFacade]], [[RelayCommand]] 참조
+- [[IMetaTXFacade]] 참조
 
 ### Front-end
 ```ts
@@ -73,7 +73,8 @@ async function sendPurchaseItemRequest (itemID: bigint, connection: ludex.Browse
    let purchaseRequest: ludex.RelayRequest<bigint> = 
       store.purchaseItemRequest(itemID, tokenAddress, BigInt(3600)/*an hour*/);
 
-   // send purchase request to back-end
+   let response: any = await (// send purchase request to back-end, and get reponse);
+   let tokenID: bigint|null = purchaseRequest.onResponse(response);
 }
 ```
 
@@ -88,11 +89,11 @@ let provider = new ethers.JsonRpcProvider("Private Json Rpc Url");
 let wallet = new ethers.Wallet("Private Key", provider);
 let relay = new ludex.RelayCommand(forwarderAddress, wallet);
 
-async function acceptRelayRequest<T>()
+async function acceptRelayRequest()
 {
-   let request: ludex.RelayRequest<T> = await (/* request getter code via API */);
+   let request: any = await (/* request getter code via API */);
 
-   let result: T = await relay.execute(request);
+   let result: any = await relay.execute(request);
 
    // send response with result to front-end
 }
@@ -136,10 +137,6 @@ async function acceptRelayRequest<T>()
     - [[IServiceFacade]]: Service 접속 패턴의 Access들의 생성 책임을 맡는다
 - 예) IAdminFacade의 adminAccessPriceTable() 함수를 통해, IPriceTableAdminAccess 인스턴스를 생성할 수 있다.
 
-## Relay
-- RelayRequest와 RelayCommand는 릴레이어 서버에 대한 프론트엔드의 요청과 그 처리를 캡슐화한 타입들이다
-- [[RelayRequest]]: 프론트엔드에서 릴레이어에게 보낼 요청을 캡슐화한다
-- [[RelayCommand]]: 백엔드에서 받은 요청을 처리하는 알고리즘을 캡슐화한다
  
 # Contracts
 - [[Store]]
