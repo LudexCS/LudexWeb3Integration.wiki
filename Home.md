@@ -12,7 +12,7 @@ let chainConfig: ludex.configs.ChainConfig = {
 
 async function connectBrowserWallet()
 {
-   return await createBrowserWallet(chainConfig);
+   return await ludex.createBrowserWallet(chainConfig);
 }
 ```
 
