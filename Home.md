@@ -70,7 +70,7 @@ async function sendPurchaseItemRequest (itemID: bigint, connection: ludex.Browse
 
    let store = facade.metaTXAccessStore();
 
-   let purchaseRequest: ludex.RelayRequest<bigint> = 
+   let purchaseRequest: ludex.relay.RelayRequest<bigint> = 
       store.purchaseItemRequest(itemID, tokenAddress, BigInt(3600)/*an hour*/);
 
    let response: any = await (// send purchase request to back-end, and get reponse);
