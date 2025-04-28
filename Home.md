@@ -84,18 +84,23 @@ import * as ludex from "ludex";
 import { ethers } from "ethers";
 
 let forwarderAddress: ludex.Address = ludex.Address.create("Contract Address of forwarder");
+let ludexConfig: ludex.configs.LudexConfig = {
+   // .. your configuration
+};
 
 let provider = new ethers.JsonRpcProvider("Private Json Rpc Url");
 let wallet = new ethers.Wallet("Private Key", provider);
-let relay = new ludex.RelayCommand(forwarderAddress, wallet);
+
+let relayer = ludex.relay.createLudexRelayeMaster(ludexConfig, forwarderAddress, wallet);
 
 async function acceptRelayRequest()
 {
    let request: any = await (/* request getter code via API */);
 
-   let result: any = await relay.execute(request);
+   let sendResponse = async (response: any) => {/* sending response to front-end*/};
+   let onError = () => {/* error handling */ };
 
-   // send response with result to front-end
+   await relayer.acceptRequest(request, sendResponse, onError);
 }
 ```
 
